@@ -1,3 +1,3 @@
 Random rnd = new();
-int terning = rend.Next(1,6);
+int terning = rnd.Next(1,6);
 Console.WriteLine(terning);
