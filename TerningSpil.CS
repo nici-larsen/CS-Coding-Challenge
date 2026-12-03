@@ -1,40 +1,78 @@
 Random rnd = new();
-int sider;
-int terninger;
-while(true)
+int sider = 6;
+int terninger = 5;
+int rounds = 3;
+int players = 2;
+int winner = 0;
+string[] player = new string[players];
+int[] winScore = new int[players];
+
+// while(true)
+// {
+//     Console.WriteLine("hvor mange terninger skal slås");
+//     try{
+//         terninger = int.Parse(Console.ReadLine() ?? "");
+//     }
+//     catch (Exception){
+//         Console.WriteLine("invalidt input");
+//         continue;
+//     }
+
+//     if (terninger > 0){
+//         break;
+//     }
+//     Console.WriteLine("invalidt input");
+// }
+
+
+ for(int i = 0; i < players; i++)
+    {
+        Console.WriteLine($"input navn for spiller {i}");
+        player[i] = Console.ReadLine() ?? "";
+
+    }
+for (int round = 0; round < rounds; round++)
 {
-    Console.WriteLine("hvor mange terninger skal slås");
-    try{
-        terninger = int.Parse(Console.ReadLine() ?? "");
-    }
-    catch (Exception){
-        Console.WriteLine("invalidt input");
-        continue;
-    }
+    int[] score = new int[players];
+    
+    int winnerScore = 0;
+   
+    for(int i = 0; i < players; i++)
+    {
+        Console.WriteLine(player[i]);
+        for(int j = 0; j < terninger; j++)
+        {
+            int terning = rnd.Next(1,sider);
+            Console.WriteLine(terning);
+            score[i] += terning;
 
-    if (terninger > 0){
-        break;
+        }
+        Console.WriteLine($"score:{score[i]}");
     }
-    Console.WriteLine("invalidt input");
+    for(int i = 0; i < players; i++)
+    {
+    
+        if (score[i] > winnerScore)
+        {
+            winnerScore = score[i];
+            winner = i;
+        }
+    }
+    Console.WriteLine($"round{round}");
+    Console.WriteLine($"winning score:{winnerScore}");
+    Console.WriteLine($"fra: {player[winner]}");
+    winScore[winner] += 1;
 }
-
-while(true)
+for(int i = 0; i < players; i++)
 {
-    Console.WriteLine("hvor mange sider skal terningerne have");
-    try{
-        sider = int.Parse(Console.ReadLine() ?? "");
-    }
-    catch (Exception){
-        Console.WriteLine("invalidt input");
-        continue;
-    }
+    int winnerWinScore = 0;
 
-    if (sider > 0){
-        break;
+    if (winScore[i] > winnerWinScore)
+    {
+        winnerWinScore = winScore[i];
+        winner = i;
+
     }
-    Console.WriteLine("invalidt input");
+    
 }
-for (int i = 0 ; i < terninger; i++){
-int terning = rnd.Next(1,sider);
-Console.WriteLine(terning);
-}
+Console.WriteLine($"{player[winner]} wins it all");
