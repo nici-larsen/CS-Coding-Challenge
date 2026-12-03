@@ -4,26 +4,31 @@ int terninger = 5;
 int rounds = 3;
 int players = 2;
 int winner = 0;
+
+
+while(true)
+{
+    Console.WriteLine("hvor mange spillere skal der være");
+    try{
+        players = int.Parse(Console.ReadLine() ?? "");
+    }
+    catch (Exception){
+        Console.WriteLine("invalidt input");
+        continue;
+    }
+
+    if (players > 0){
+        if (players == 1)
+        {
+            Console.WriteLine("lmao no friends");
+        }
+        break;
+    }
+    Console.WriteLine("invalidt input");
+}
+
 string[] player = new string[players];
 int[] winScore = new int[players];
-
-// while(true)
-// {
-//     Console.WriteLine("hvor mange terninger skal slås");
-//     try{
-//         terninger = int.Parse(Console.ReadLine() ?? "");
-//     }
-//     catch (Exception){
-//         Console.WriteLine("invalidt input");
-//         continue;
-//     }
-
-//     if (terninger > 0){
-//         break;
-//     }
-//     Console.WriteLine("invalidt input");
-// }
-
 
  for(int i = 0; i < players; i++)
     {
