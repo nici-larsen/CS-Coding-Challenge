@@ -4,6 +4,7 @@ int terninger = 5;
 int rounds = 3;
 int players = 2;
 int winner = 0;
+int wait = 1000;
 
 
 while(true)
@@ -21,6 +22,7 @@ while(true)
         if (players == 1)
         {
             Console.WriteLine("lmao no friends");
+            System.Threading.Thread.Sleep(wait);
         }
         break;
     }
@@ -47,12 +49,14 @@ for (int round = 0; round < rounds; round++)
         Console.WriteLine(player[i]);
         for(int j = 0; j < terninger; j++)
         {
-            int terning = rnd.Next(1,sider);
+            int terning = rnd.Next(1,sider+1);
             Console.WriteLine(terning);
+            System.Threading.Thread.Sleep(wait/2);
             score[i] += terning;
 
         }
         Console.WriteLine($"score:{score[i]}");
+        System.Threading.Thread.Sleep(wait);
     }
     for(int i = 0; i < players; i++)
     {
@@ -67,6 +71,7 @@ for (int round = 0; round < rounds; round++)
     Console.WriteLine($"winning score:{winnerScore}");
     Console.WriteLine($"fra: {player[winner]}");
     winScore[winner] += 1;
+    System.Threading.Thread.Sleep(wait*4);
 }
 for(int i = 0; i < players; i++)
 {
